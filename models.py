@@ -1,0 +1,20 @@
+
+ORDER_STATUSES = [
+    "PLACED",
+    "ACCEPTED",
+    "READY",
+    "ASSIGNED",
+    "PICKED_UP",
+    "DELIVERED",
+    "CANCELLED",
+]
+
+ALLOWED_TRANSITIONS = {
+    "PLACED": ["ACCEPTED", "CANCELLED"],
+    "ACCEPTED": ["READY", "CANCELLED"],
+    "READY": ["CANCELLED"],
+    "ASSIGNED": ["PICKED_UP", "CANCELLED"],
+    "PICKED_UP": ["DELIVERED"],
+    "DELIVERED": [],
+    "CANCELLED": [],
+}
